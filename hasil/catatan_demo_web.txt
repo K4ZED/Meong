@@ -1,0 +1,9 @@
+# evaluasi_peluang.py (2026-12-19)
+kucing: peluang tertinggi akurasi 0.536 seimbang 0.478 | SVC.predict seimbang 0.488 | sama 90.0%
+pemilik: peluang tertinggi akurasi 0.523 seimbang 0.475 | SVC.predict seimbang 0.482 | sama 89.5%
+
+# cek_nada.py
+410 meong dengan nada dari kedua cara, median rasio web/pyin 1.001, korelasi 0.463
+cocok (rasio 0,9 sampai 1,1): 215
+beda lebih dari 1,5 kali lipat: 22 lebih tinggi, 24 lebih rendah
+nada tidak terbaca: web 19, pyin 21

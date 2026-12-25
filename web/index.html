@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Penerjemah Meong</title>
+  <meta name="description" content="Rekam atau pilih satu meong, lalu lihat tebakan situasinya dan seberapa bisa dipercaya. Berjalan di browser, suara tidak diunggah.">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="gaya.css">
+  <script src="fitur.js" defer></script>
+  <script src="model.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="kepala">
+    <div>
+      <h1>Penerjemah Meong</h1>
+      <p class="pengantar">Rekam atau pilih satu meong. Halaman menebak situasinya dari tiga kemungkinan: menunggu makan, sedang disikat, atau sendirian di tempat asing.</p>
+    </div>
+    <nav aria-label="Bagian halaman">
+      <ul>
+        <li><a href="#cara-pakai">Cara pakai</a></li>
+        <li><a href="#batasan">Seberapa bisa dipercaya</a></li>
+        <li><a href="#cara-kerja">Cara kerja</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="alat" aria-label="Penerjemah">
+      <div class="masukan">
+        <div id="panggung" class="panggung" data-keadaan="diam">
+          <canvas id="gelombang" width="1280" height="420" aria-hidden="true"></canvas>
+          <div id="layar" class="layar">
+            <p id="layar-judul" class="layar-judul">Belum ada suara</p>
+            <p id="layar-isi" class="layar-isi">Suara diolah di browser ini dan tidak dikirim ke mana pun.</p>
+          </div>
+        </div>
+        <p id="ket-gelombang" class="ket-gelombang">Grafik suara muncul di sini. Bagian terang adalah meong yang dianalisis.</p>
+
+        <div class="baris-tombol">
+          <button id="tombol-rekam" class="tombol tombol-utama" type="button">Rekam meong</button>
+          <input id="pilih-file" class="tersembunyi" type="file" accept="audio/*">
+          <label for="pilih-file" class="tombol">Pilih file suara</label>
+        </div>
+        <p id="kabar" class="kabar" aria-live="polite"></p>
+
+        <p class="label">Belum ada kucing di dekatmu? Coba contoh dari data latih</p>
+        <div class="baris-tombol">
+          <button class="tombol" type="button" data-contoh="menunggu_makan">Meong menunggu makan</button>
+          <button class="tombol" type="button" data-contoh="disikat">Meong saat disikat</button>
+          <button class="tombol" type="button" data-contoh="sendirian">Meong sendirian</button>
+        </div>
+
+        <div id="pemutar" class="pemutar" hidden>
+          <p class="label" id="label-putar">Dengarkan suara yang dianalisis</p>
+          <audio id="putar" controls preload="none" aria-labelledby="label-putar"></audio>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="bacaan" aria-live="polite">
+          <p class="label">Tebakan situasi</p>
+          <p id="tebakan" class="tebakan redup">Belum ada</p>
+          <p id="yakin" class="petunjuk">Rekam, pilih file, atau coba contoh untuk mulai.</p>
+        </div>
+
+        <div>
+          <p class="label">Peluang tiap situasi</p>
+          <ol id="peluang" class="daftar-peluang">
+            <li class="kosong">Belum ada tebakan.</li>
+          </ol>
+        </div>
+
+        <div>
+          <p class="label">Ciri meong ini dibanding data latih</p>
+          <div id="ciri" class="ciri">
+            <p class="kosong">Muncul setelah ada meong yang dianalisis.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="catatan">
+      <section id="cara-pakai">
+        <h2>Cara pakai</h2>
+        <ol>
+          <li>Tekan Rekam meong dan izinkan mikrofon. Dekatkan HP ke kucing sampai ia mengeong sekali, lalu tekan Berhenti. Rekaman berhenti sendiri setelah 6 detik.</li>
+          <li>Bisa juga memilih file suara yang berisi satu meong, paling lama 8 detik setelah hening dibuang.</li>
+          <li>Hening di awal dan akhir dibuang otomatis. Kalau terekam beberapa meong, hanya yang terkeras yang dianalisis. Bagian terang di grafik adalah yang dianalisis.</li>
+          <li>Tidak ada kucing di dekatmu? Pakai tiga tombol contoh.</li>
+        </ol>
+      </section>
+
+      <section id="batasan">
+        <h2>Seberapa bisa dipercaya</h2>
+        <ul>
+          <li>Pada kucing yang tidak ikut dilatih, tebakan benar rata-rata 47,8% per situasi (akurasi seimbang). Tebak asal 33,3%. Ada sinyal, tapi tebakannya lebih sering meleset daripada benar.</li>
+          <li>Hanya ada tiga situasi. Kalau kucingmu mengeong karena alasan lain, misalnya minta keluar atau ingin main, halaman tetap memilih salah satu dari tiga.</li>
+          <li>Data latih: 440 meong dari 21 kucing Maine Coon dan European Shorthair di Italia. Kucing kampung, ruangan, dan mikrofon HP yang berbeda bisa menurunkan akurasi, dan ini belum diuji.</li>
+          <li>Tiga contoh di atas berasal dari data latih, jadi tebakannya lebih mudah benar daripada meong kucingmu sendiri.</li>
+          <li>Angka nada di bawah tebakan kasar. Dibanding pengukur nada lain (pYIN dari librosa), hasilnya hanya cocok (selisih di bawah 10%) pada 215 dari 410 meong, dan 46 meong berbeda lebih dari 1,5 kali lipat.</li>
+          <li>Ini permainan dan eksperimen, bukan alat perilaku atau kesehatan. Kalau kucingmu tampak sakit, tanyakan ke dokter hewan.</li>
+        </ul>
+      </section>
+
+      <section id="cara-kerja">
+        <h2>Cara kerja</h2>
+        <ul>
+          <li>Suara diubah ke 8.000 sampel per detik, sama dengan data latih. Meong terkeras dipilih, lalu hening di awal dan akhirnya dibuang.</li>
+          <li>Dari meong itu dihitung 100 angka: panjang, nada dasar, warna suara (MFCC) beserta perubahannya, dan bentuk spektrum.</li>
+          <li>Model SVM yang dilatih dari 440 meong menghitung peluang tiap situasi.</li>
+          <li>Kode penghitung angka yang sama dipakai saat melatih model, jadi hasil di browser sama dengan saat pelatihan.</li>
+          <li>Semuanya berjalan di browser. Tidak ada server dan tidak ada suara yang diunggah.</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="kaki">
+    <p>Data latih dan contoh meong: <a href="https://doi.org/10.5281/zenodo.4008297">CatMeows</a> oleh L. A. Ludovico, G. Presti, S. Cannas, M. Battini, dan S. Mattiello (University of Milan), Zenodo 2020, doi:10.5281/zenodo.4008297, lisensi <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>. Contoh meong dipakai tanpa diubah.</p>
+    <p>Dibuat oleh <a href="https://kenzaathallah.cv">kenzaathallah.cv</a>.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "meong-tes",
+  "private": true,
+  "description": "Uji demo web meong di Chrome headless dengan mikrofon palsu (file WAV)",
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}
