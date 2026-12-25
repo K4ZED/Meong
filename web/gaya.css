@@ -171,3 +171,26 @@ section[id] { scroll-margin-top: 1rem; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+
+/* Identitas sendiri: hangat dan membulat, seperti buku catatan kucing. Menimpa palet dan bentuk di atas. */
+:root {
+  --latar: #fbf3e7; --teks: #2b1d14; --permukaan: #ffffff; --permukaan-2: #f6e6d0; --redup: #6b574a;
+  --garis: rgba(43, 29, 20, 0.14); --garis-kuat: rgba(43, 29, 20, 0.55);
+  --aksen: #b4461a; --aksen-2: #93360f;
+  --display: "Fredoka", system-ui, sans-serif; --sans: "Nunito", system-ui, sans-serif;
+  color-scheme: light;
+}
+h1, h2, .layar-judul, .tebakan { font-weight: 600; letter-spacing: 0; }
+.kepala { flex-direction: column; align-items: center; text-align: center; }
+.pengantar { margin-inline: auto; }
+.alat { grid-template-columns: minmax(0, 1fr); max-width: 44rem; margin: 0 auto; }
+.panggung { border-radius: 32px; border: 3px solid var(--permukaan-2); }
+.baris-tombol { justify-content: center; }
+.tombol { border-radius: 999px; padding: 0 1.4rem; }
+.ket-gelombang, .label, .kabar, .masukan { text-align: center; }
+.panel { background: var(--permukaan); border-radius: 32px; padding: clamp(1.25rem, 4vw, 2rem); box-shadow: 0 18px 40px rgba(43, 29, 20, 0.08); }
+.bacaan { text-align: center; }
+.p-batang { height: 12px; border-radius: 999px; }
+.p-batang span { background: var(--aksen); border-radius: 999px; }
+nav ul { justify-content: center; }
+.layar { align-items: center; text-align: center; }
